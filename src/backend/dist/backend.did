@@ -1,0 +1,165 @@
+type UserId = text;
+type User = 
+ record {
+   addresses: vec Address;
+   createdAt: Timestamp;
+   email: text;
+   id: UserId;
+   name: text;
+   role: text;
+   wishlist: vec nat;
+ };
+type Timestamp = int;
+type Review = 
+ record {
+   comment: text;
+   createdAt: Timestamp;
+   id: nat;
+   productId: nat;
+   rating: nat;
+   userId: UserId;
+   userName: text;
+ };
+type Product = 
+ record {
+   brand: text;
+   category: text;
+   colors: vec text;
+   createdAt: Timestamp;
+   description: text;
+   discount: nat;
+   fabric: text;
+   id: nat;
+   images: vec text;
+   isActive: bool;
+   name: text;
+   originalPrice: nat;
+   price: nat;
+   rating: float64;
+   salesCount: nat;
+   sizes: vec text;
+   stock: nat;
+ };
+type Order = 
+ record {
+   address: Address;
+   couponCode: opt text;
+   createdAt: Timestamp;
+   discount: nat;
+   id: nat;
+   items: vec CartItem;
+   paymentMethod: text;
+   status: text;
+   total: nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type Coupon = 
+ record {
+   code: text;
+   discountPercent: nat;
+   expiresAt: Timestamp;
+   id: nat;
+   isActive: bool;
+   maxUses: nat;
+   usedCount: nat;
+ };
+type Category = 
+ record {
+   displayOrder: nat;
+   id: nat;
+   imageUrl: text;
+   name: text;
+   slug: text;
+ };
+type CartItem = 
+ record {
+   color: text;
+   productId: nat;
+   quantity: nat;
+   size: text;
+ };
+type Cart = 
+ record {
+   items: vec CartItem;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type Banner = 
+ record {
+   ctaLink: text;
+   ctaText: text;
+   displayOrder: nat;
+   id: nat;
+   imageUrl: text;
+   isActive: bool;
+   subtitle: text;
+   title: text;
+ };
+type AnalyticsData = 
+ record {
+   topProducts: vec record {
+                      nat;
+                      text;
+                      nat;
+                    };
+   totalOrders: nat;
+   totalProducts: nat;
+   totalRevenue: nat;
+   totalUsers: nat;
+ };
+type Address = 
+ record {
+   city: text;
+   fullName: text;
+   id: nat;
+   isDefault: bool;
+   phone: text;
+   pincode: text;
+   state: text;
+   street: text;
+ };
+service : {
+  addAddress: (userId: UserId, address: Address) -> (opt User);
+  addBanner: (banner: Banner) -> (Banner);
+  addCategory: (category: Category) -> (Category);
+  addProduct: (product: Product) -> (Product);
+  addReview: (review: Review) -> (Review);
+  addToCart: (userId: UserId, item: CartItem) -> (Cart);
+  addToWishlist: (userId: UserId, productId: nat) -> (bool);
+  clearCart: (userId: UserId) -> ();
+  createCoupon: (coupon: Coupon) -> (Coupon);
+  createOrder: (order: Order) -> (Order);
+  deleteAddress: (userId: UserId, addressId: nat) -> (opt User);
+  deleteProduct: (id: nat) -> (bool);
+  getAllOrders: () -> (vec Order) query;
+  getAllUsers: () -> (vec User) query;
+  getAnalytics: () -> (AnalyticsData) query;
+  getBanners: () -> (vec Banner) query;
+  getBestSellers: () -> (vec Product) query;
+  getCart: (userId: UserId) -> (opt Cart) query;
+  getCategories: () -> (vec Category) query;
+  getCoupons: () -> (vec Coupon) query;
+  getFeaturedProducts: () -> (vec Product) query;
+  getNewArrivals: () -> (vec Product) query;
+  getOrder: (id: nat) -> (opt Order) query;
+  getProductById: (id: nat) -> (opt Product) query;
+  getProductReviews: (productId: nat) -> (vec Review) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: text) -> (vec Product) query;
+  getTrendingProducts: () -> (vec Product) query;
+  getUser: (userId: UserId) -> (opt User) query;
+  getUserOrders: (userId: UserId) -> (vec Order) query;
+  getWishlist: (userId: UserId) -> (vec nat) query;
+  removeFromCart: (userId: UserId, productId: nat, size: text, color:
+   text) -> (Cart);
+  removeFromWishlist: (userId: UserId, productId: nat) -> (bool);
+  searchProducts: (term: text) -> (vec Product) query;
+  updateAddress: (userId: UserId, address: Address) -> (opt User);
+  updateCartQuantity: (userId: UserId, productId: nat, size: text, color:
+   text, quantity: nat) -> (Cart);
+  updateOrderStatus: (id: nat, status: text) -> (bool);
+  updateProduct: (product: Product) -> (bool);
+  upsertUser: (user: User) -> (User);
+  validateCoupon: (code: text) -> (opt Coupon) query;
+}

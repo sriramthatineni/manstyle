@@ -1,0 +1,25 @@
+{
+  "overview": "A premium men's fashion e-commerce platform with a rich storefront, product catalog with filtering, shopping cart, checkout, user dashboard, and admin panel — built with a sleek black/white/gold design inspired by Zara and H&M.",
+  "features": [
+    "Hero banner with promotional slider and CTAs",
+    "Product catalog with price, size, color, and rating filters",
+    "Product detail pages with image carousel, size/color selection, and reviews",
+    "Shopping cart with coupon codes, persistent state, and save for later",
+    "Checkout with address management and simulated payment methods",
+    "User dashboard with orders, wishlist, and saved addresses",
+    "Admin panel with full product/order/user CRUD and analytics charts",
+    "Dark mode toggle with persistence",
+    "Skeleton loading and smooth animations"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "fashion",
+    "e-commerce",
+    "shopping",
+    "men",
+    "clothing",
+    "admin",
+    "dark-mode"
+  ],
+  "last_updated": "2026-05-04T16:09:40.369Z"
+}
